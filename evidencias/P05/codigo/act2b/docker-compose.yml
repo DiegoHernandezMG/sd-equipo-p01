@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: visitas
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app123
+    volumes:
+      - datos-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d visitas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: ./app
+    ports:
+      - "8081:5000"
+    environment:
+      DB_HOST: db
+      DB_NAME: visitas
+      DB_USER: app
+      DB_PASSWORD: app123
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos-pg:

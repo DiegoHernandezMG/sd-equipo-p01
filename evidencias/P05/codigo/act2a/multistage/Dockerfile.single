@@ -1,0 +1,6 @@
+# Una sola etapa: la imagen final conserva todo el toolchain de Go
+FROM golang:1.24
+WORKDIR /app
+COPY go.mod main.go ./
+RUN go build -o hola .
+CMD ["./hola"]
